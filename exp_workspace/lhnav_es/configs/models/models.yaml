@@ -9,7 +9,7 @@
 # navhmini  — mini-swe-agent is the core: a litellm id (ollama_chat/… local, openai/… + api_base),
 #             billed through the provider key.
 # A judge on another core (harness.judge_model + harness.judge_transport) is named by the id in that
-# core's column: claude-opus-5 on sdk-session, ollama_chat/qwen3.8-27b-q4-std on mini-session.
+# core's column: claude-opus-5 on sdk-session, ollama_chat/qwen3.8-27b-bf16-std on mini-session.
 
 # The paper's four reasoning cores, each on the session it uses there.
 opus-5:
@@ -19,4 +19,4 @@ gpt-6:
 gpt-4o:
   navhmini: {id: gpt-4o}
 qwen3.8-27b:
-  navhmini: {id: ollama_chat/qwen3.8-27b-q4-std}   # a local Ollama tag: qwen3.8:27b-q4_K_M with seed 42 (README, step 5)
+  navhmini: {id: ollama_chat/qwen3.8-27b-bf16-std}   # a local Ollama tag: qwen3.8:27b-bf16 with seed 42 and a 64K window (README, step 5)

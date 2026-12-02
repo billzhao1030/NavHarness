@@ -13,7 +13,7 @@ The two completion checks are the seat's model on the seat's core unless
 ``judge_model`` / ``judge_transport`` name another — the cross-model judging
 comparison, e.g. an Opus 5 judge (``judge_model=claude-opus-5
 judge_transport=sdk-session``) for a Qwen3.8-27B navigator on mini-swe-agent,
-or a Qwen3.8-27B judge (``judge_model=ollama_chat/qwen3.8-27b-q4-std
+or a Qwen3.8-27B judge (``judge_model=ollama_chat/qwen3.8-27b-bf16-std
 judge_transport=mini-session``) for Opus 5 on Claude Code. A judge its core
 cannot run is refused when the seat is built.
 

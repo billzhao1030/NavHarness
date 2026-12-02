@@ -237,12 +237,12 @@ environment it hands to its sessions.
 
 **Qwen3.8-27B** is served by a local [Ollama](https://ollama.com) (`curl -fsSL https://ollama.com/install.sh | sh`,
 or a user-local copy at `~/ollama/bin/ollama`, which the harness prefers). The model the paper reports
-is the Q4_K_M build with its sampling fixed by a seed:
+is the BF16 build, with its sampling fixed by a seed and a 65,536-token window:
 
 ```bash
-ollama pull qwen3.8:27b-q4_K_M
-printf 'FROM qwen3.8:27b-q4_K_M\nPARAMETER seed 42\nPARAMETER num_ctx 16384\n' > /tmp/Modelfile.qwen
-ollama create qwen3.8-27b-q4-std -f /tmp/Modelfile.qwen
+ollama pull qwen3.8:27b-bf16
+printf 'FROM qwen3.8:27b-bf16\nPARAMETER seed 42\nPARAMETER num_ctx 65536\n' > /tmp/Modelfile.qwen
+ollama create qwen3.8-27b-bf16-std -f /tmp/Modelfile.qwen
 ```
 
 Before a mini seat runs a local model, the harness checks the server: it starts `ollama serve`
@@ -250,8 +250,10 @@ itself with `OLLAMA_CONTEXT_LENGTH=131072` (restarting an `ollama serve` of your
 without it) and refuses a model whose sampling is not fixed server-side (temperature 0 or a seed),
 since unpinned sampling makes no two runs comparable (`core/api/ollama.py`). `OLLAMA_URL` points it
 at another server. A Modelfile's `num_ctx` takes precedence over the server's context: the tag
-above is served with a 16,384-token window, the setting of the reported runs, and the run summary
-records the window in effect (`serving.effective_context`).
+above is served with a 65,536-token window, the setting of the reported runs, and the run summary
+records the window in effect (`serving.effective_context`). The reported runs used Ollama 0.32.14 and
+LiteLLM 1.91.1 (the version `requirements.txt` pins: 1.83.4 drops the earlier tool calls from the
+conversation it sends to Ollama), with the model on its own 80 GB H100.
 
 ### 6. Prepare the data
 
@@ -429,7 +431,7 @@ independent sessions, on both experiments.
 |:--|:--|:--|
 | Fixed-access memory | BM25 retrieval in place of the session's own reading | `harness=navh model=opus-5 harness.retrieval=bm25` |
 | Cross-model judging | Qwen3.8-27B navigator, Opus 5 judge | `harness=navhmini model=qwen3.8-27b harness.judge_model=claude-opus-5 harness.judge_transport=sdk-session` |
-| | Opus 5 navigator, Qwen3.8-27B judge | `harness=navh model=opus-5 harness.judge_model=ollama_chat/qwen3.8-27b-q4-std harness.judge_transport=mini-session` |
+| | Opus 5 navigator, Qwen3.8-27B judge | `harness=navh model=opus-5 harness.judge_model=ollama_chat/qwen3.8-27b-bf16-std harness.judge_transport=mini-session` |
 | Continuous deployment | 36 houses, with and without consolidation | `scripts/deploy.py`, [below](#continuous-deployment) |
 
 The pre-stop gate diagnostics, completion-check accuracy, per-modality and per-position success,

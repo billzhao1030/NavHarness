@@ -55,7 +55,7 @@ chain_ids: []             # a deployment day: episodes of ONE house as one chain
 #   Qwen3.8-27B navigator, Opus 5 judge:  harness=navhmini model=qwen3.8-27b
 #                                         harness.judge_model=claude-opus-5 harness.judge_transport=sdk-session
 #   Opus 5 navigator, Qwen3.8-27B judge:  harness=navh model=opus-5
-#                                         harness.judge_model=ollama_chat/qwen3.8-27b-q4-std harness.judge_transport=mini-session
+#                                         harness.judge_model=ollama_chat/qwen3.8-27b-bf16-std harness.judge_transport=mini-session
 judge_model: null         # null = the seat's own model judges too
 judge_transport: ""       # "" = the seat's core | sdk-session (Claude Code) | codex-session (Codex CLI) |
                           #   mini-session (mini-swe-agent: any litellm id, ollama_chat/… included)

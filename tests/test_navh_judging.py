@@ -46,7 +46,7 @@ from core.harnesses.navh.session.wire.mini import MiniWire, openai_parts  # noqa
 
 PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 BRIDGE = REPO / "core" / "harnesses" / "navh" / "bridge" / "bridge.py"
-QWEN = "ollama_chat/qwen3.8-27b-q4-std"
+QWEN = "ollama_chat/qwen3.8-27b-bf16-std"
 OPUS = "claude-opus-5"
 VERDICT = {"verdict": "incomplete", "evidence": "no kettle in the stop views", "confidence": "high"}
 TRANSPORTS = ("sdk-session", "codex-session", "mini-session")
@@ -788,8 +788,8 @@ def test_both_judge_swaps_launch_as_runs_of_their_own() -> None:
     swaps = {
         "_judge-claude-opus-5-sdk": ["harness=navhmini", "model=qwen3.8-27b",
                                      "harness.judge_model=claude-opus-5", "harness.judge_transport=sdk-session"],
-        "_judge-ollama-chat-qwen3.8-27b-q4-std-mini": ["harness=navh", "model=opus-5", f"harness.judge_model={QWEN}",
-                                                "harness.judge_transport=mini-session"],
+        "_judge-ollama-chat-qwen3.8-27b-bf16-std-mini": ["harness=navh", "model=opus-5", f"harness.judge_model={QWEN}",
+                                                  "harness.judge_transport=mini-session"],
     }
     for tail, overrides in swaps.items():
         app = apply_judge_name(compose_app(exp, overrides))

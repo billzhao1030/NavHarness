@@ -16,7 +16,7 @@
 #   python runner.py std_goat_slam_es_lhnav harness=navhmini model=qwen3.8-27b \
 #       harness.judge_model=claude-opus-5 harness.judge_transport=sdk-session
 #   python runner.py std_goat_slam_es_lhnav harness=navh model=opus-5 \
-#       harness.judge_model=ollama_chat/qwen3.8-27b-q4-std harness.judge_transport=mini-session
+#       harness.judge_model=ollama_chat/qwen3.8-27b-bf16-std harness.judge_transport=mini-session
 
 defaults:
   - harness: ???  # required: navh | navhcodex | navhmini — harness/<name>.yaml beside this file
